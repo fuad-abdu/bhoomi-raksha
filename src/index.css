@@ -1,0 +1,167 @@
+@tailwind base;
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Nature-inspired disaster management palette */
+    --background: 45 30% 97%;
+    --foreground: 150 25% 15%;
+
+    --card: 45 25% 95%;
+    --card-foreground: 150 25% 15%;
+
+    --popover: 45 30% 97%;
+    --popover-foreground: 150 25% 15%;
+
+    /* Deep forest green */
+    --primary: 145 45% 28%;
+    --primary-foreground: 45 30% 97%;
+
+    /* Earth brown */
+    --secondary: 30 35% 45%;
+    --secondary-foreground: 45 30% 97%;
+
+    /* Light sage */
+    --muted: 145 15% 90%;
+    --muted-foreground: 150 15% 40%;
+
+    /* Soft green accent */
+    --accent: 145 30% 85%;
+    --accent-foreground: 145 45% 20%;
+
+    /* Warning red */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 145 20% 85%;
+    --input: 145 20% 85%;
+    --ring: 145 45% 28%;
+
+    --radius: 0.75rem;
+
+    /* Risk level colors */
+    --risk-safe: 145 60% 40%;
+    --risk-low: 90 50% 45%;
+    --risk-moderate: 45 90% 50%;
+    --risk-high: 25 95% 53%;
+    --risk-critical: 0 84% 50%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(145 45% 28%) 0%, hsl(145 35% 35%) 50%, hsl(30 35% 45%) 100%);
+    --gradient-nature: linear-gradient(180deg, hsl(145 30% 92%) 0%, hsl(45 30% 97%) 100%);
+    --gradient-warning: linear-gradient(135deg, hsl(25 95% 53%) 0%, hsl(0 84% 50%) 100%);
+    --gradient-overlay: linear-gradient(180deg, transparent 0%, hsla(145 45% 28% / 0.8) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsla(145 45% 28% / 0.15);
+    --shadow-card: 0 2px 12px -2px hsla(145 45% 28% / 0.1);
+    --shadow-elevated: 0 8px 30px -8px hsla(145 45% 28% / 0.2);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer components {
+  .text-gradient-hero {
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .bg-gradient-nature {
+    background: var(--gradient-nature);
+  }
+
+  .bg-gradient-warning {
+    background: var(--gradient-warning);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  /* Risk level utilities */
+  .risk-safe {
+    background-color: hsl(var(--risk-safe));
+    color: white;
+  }
+
+  .risk-low {
+    background-color: hsl(var(--risk-low));
+    color: white;
+  }
+
+  .risk-moderate {
+    background-color: hsl(var(--risk-moderate));
+    color: hsl(150 25% 15%);
+  }
+
+  .risk-high {
+    background-color: hsl(var(--risk-high));
+    color: white;
+  }
+
+  .risk-critical {
+    background-color: hsl(var(--risk-critical));
+    color: white;
+  }
+
+  /* Malayalam font class */
+  .font-malayalam {
+    font-family: 'Noto Sans Malayalam', sans-serif;
+  }
+}
+
+@layer utilities {
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
